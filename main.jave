@@ -1,0 +1,36 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Main {
+    record Calificaciones(List<Integer> notas) {
+        double promedio() {
+            return notas.stream().mapToInt(Integer::intValue).average().orElse(0);
+        }
+    }
+
+    record Estudiante(String nombre, int edad, String cedula, Calificaciones calificaciones) {
+        void imprimirInfo() {
+            System.out.println("Nombre: " + nombre + " - Cedula: " + cedula
+                    + " - Promedio: " + calificaciones.promedio());
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Estudiante> estudiantes = new ArrayList<>();
+
+        estudiantes.add(new Estudiante("Miguel", 18, "123",
+                new Calificaciones(List.of(20, 30, 100, 95))));
+
+        estudiantes.add(new Estudiante("Juan", 18, "456",
+                new Calificaciones(List.of(100, 80))));
+
+        double promedioAcumulado = 0;
+
+        for (Estudiante e : estudiantes) {
+            e.imprimirInfo();
+            promedioAcumulado += e.calificaciones().promedio();
+        }
+
+        System.out.println("Promedio General de la clase: " + promedioAcumulado / estudiantes.size());
+    }
+}
